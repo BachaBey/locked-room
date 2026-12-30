@@ -1,0 +1,19 @@
+# Local accounts (created on first sign-up)
+database/users.json
+
+# Packet captures can contain cleartext credentials
+captures/
+*.pcap
+*.pcapng
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

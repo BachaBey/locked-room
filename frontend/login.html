@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in · The Locked Room</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="auth">
+    <section class="auth-intro">
+      <a class="wordmark" href="/">The Locked Room</a>
+      <div>
+        <h1>Two seats. One way out.</h1>
+        <p>An escape room for two players on two machines. Each of you is handed notes the other one needs, so nobody gets out alone.</p>
+      </div>
+      <ol class="rules">
+        <li>One player takes Team A, the other takes Team B.</li>
+        <li>The clock starts when both seats are filled.</li>
+        <li>Ten minutes. Wrong guesses cost points and time.</li>
+      </ol>
+    </section>
+
+    <section class="auth-panel">
+      <form class="auth-form" id="loginForm" novalidate>
+        <h2>Sign in</h2>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" type="text" id="username" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" autocomplete="current-password" />
+        </div>
+
+        <fieldset class="field">
+          <legend>Seat</legend>
+          <div class="seats">
+            <label class="seat" data-team="A">
+              <input type="radio" name="team" value="A" checked />
+              <span class="seat-card"><strong>Team A</strong><small data-seat-status>Free</small></span>
+            </label>
+            <label class="seat" data-team="B">
+              <input type="radio" name="team" value="B" />
+              <span class="seat-card"><strong>Team B</strong><small data-seat-status>Free</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-msg" id="msg" role="alert" hidden></div>
+
+        <button class="btn btn-block" type="submit">Enter the room</button>
+        <p class="auth-switch">No account yet? <a href="/signup.html">Create one</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+  <script>initLoginPage();</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control room · The Locked Room</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="admin">
+  <header class="bar">
+    <span class="wordmark">The Locked Room <span class="wordmark-sub">Control room</span></span>
+    <div class="bar-who">
+      <span>Players join at <strong class="mono" id="playerUrl">…</strong></span>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <!-- Game ------------------------------------------------------------ -->
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Game</h2>
+        <span class="status-word" id="gameStatus">…</span>
+      </div>
+
+      <div class="game-grid">
+        <div>
+          <span class="eyebrow">Time left</span>
+          <div class="clock" id="aClock">10:00</div>
+          <dl class="stats">
+            <div><dt class="eyebrow">Score</dt><dd id="aScore">0</dd></div>
+            <div><dt class="eyebrow">Mistakes</dt><dd id="aMistakes">0</dd></div>
+            <div><dt class="eyebrow">Penalty</dt><dd id="aPenalty">0s</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <span class="eyebrow">Seats</span>
+          <ul class="seat-list" id="seatList"></ul>
+          <span class="eyebrow">Progress</span>
+          <ol class="progress" id="progress"></ol>
+        </div>
+
+        <div>
+          <span class="eyebrow">Answer sheet</span>
+          <dl class="answers" id="answers"></dl>
+        </div>
+      </div>
+
+      <div class="admin-controls">
+        <button class="btn btn-quiet" type="button" id="resetBtn">Reset game</button>
+        <label class="toggle">
+          <input type="checkbox" id="maintenance" />
+          <span>Maintenance mode</span>
+          <span class="code-tag">503</span>
+        </label>
+        <button class="btn btn-quiet" type="button" id="failNext">
+          Fail next action <span class="code-tag">500</span>
+        </button>
+        <span class="side-line" id="controlMsg"></span>
+      </div>
+    </section>
+
+    <!-- HTTP requests --------------------------------------------------- -->
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <h2>HTTP requests</h2>
+        <span class="eyebrow">What the server answered</span>
+      </div>
+
+      <form class="filters" id="reqFilters">
+        <select class="input" name="method" aria-label="Method">
+          <option value="">Any method</option>
+          <option>GET</option>
+          <option>POST</option>
+          <option>PUT</option>
+          <option>DELETE</option>
+          <option>QUERY</option>
+        </select>
+        <select class="input" name="status" aria-label="Status">
+          <option value="">Any status</option>
+          <option value="2xx">2xx success</option>
+          <option value="3xx">3xx redirect</option>
+          <option value="4xx">4xx client error</option>
+          <option value="5xx">5xx server error</option>
+        </select>
+        <input class="input" name="ip" placeholder="Client IP" autocomplete="off" />
+        <input class="input" name="path" placeholder="Path contains" autocomplete="off" />
+        <label class="check"><input type="checkbox" name="hidePolling" checked /> Hide polling</label>
+      </form>
+      <p class="hint">Filtered with an HTTP <code>QUERY</code> request: the filter travels in the request body, like a POST, but the request is safe to repeat, like a GET.</p>
+
+      <div class="tallies" id="tallies"></div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Time</th><th>Client</th><th>User</th><th>Method</th><th>Path</th><th>Status</th><th class="num">ms</th><th class="num">Bytes</th></tr>
+          </thead>
+          <tbody id="reqRows"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="reqCount"></p>
+    </section>
+
+    <!-- Packets --------------------------------------------------------- -->
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Packets</h2>
+        <span class="eyebrow" id="capState">tshark</span>
+      </div>
+
+      <div class="capture-bar">
+        <select class="input" id="ifaceSelect" aria-label="Network interface"></select>
+        <button class="btn" type="button" id="capStart">Start capture</button>
+        <button class="btn btn-quiet" type="button" id="capStop">Stop</button>
+        <label class="check"><input type="checkbox" id="hidePollPackets" checked /> Hide polling</label>
+      </div>
+      <p class="hint">Capture filter <code id="capFilter">…</code>. Pick the adapter the players reach the server through. Use the loopback adapter if they play on this machine.</p>
+      <div class="notice error" id="capError" hidden></div>
+
+      <div class="packet-grid">
+        <div class="table-wrap hide-polling" id="pktWrap">
+          <table class="data">
+            <thead>
+              <tr><th class="num">No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Proto</th><th class="num">Len</th><th>Info</th></tr>
+            </thead>
+            <tbody id="pktRows"></tbody>
+          </table>
+        </div>
+
+        <div class="arp-watch">
+          <span class="eyebrow">ARP watch</span>
+          <p class="hint">Which MAC address answers for each IP. A change here is what ARP spoofing looks like.</p>
+          <div id="arpAlerts"></div>
+          <table class="data compact">
+            <thead><tr><th>IP</th><th>MAC</th><th>Last seen</th></tr></thead>
+            <tbody id="arpRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

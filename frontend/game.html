@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Locked Room</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="/game.html">The Locked Room</a>
+    <div class="bar-who">
+      <span><strong id="whoName">…</strong> · <span id="whoTeam">Team –</span></span>
+      <button class="link-btn" id="leaveBtn" type="button">Leave</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="room">
+      <div class="room-head">
+        <h1>The room</h1>
+        <span class="eyebrow">Five locks, one exit</span>
+      </div>
+
+      <div class="notice offline" id="offline" role="status" hidden>
+        <span class="title">Connection lost.</span>
+        <span>Can't reach the server. Retrying every few seconds…</span>
+      </div>
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="banner" id="lobby" hidden>
+        <span class="eyebrow">Waiting</span>
+        <h2>Your partner's seat is empty.</h2>
+        <p>The clock starts the moment both seats are taken. Your partner can join at <span class="mono" id="lobbyAddr"></span>.</p>
+      </section>
+
+      <section class="banner" id="ending" hidden>
+        <span class="eyebrow" id="endingEyebrow"></span>
+        <h2 id="endingTitle"></h2>
+        <p id="endingText"></p>
+        <button class="btn" id="resetBtn" type="button">Play again</button>
+      </section>
+
+      <ol class="steps">
+        <li class="step" id="step-puzzle" data-status="locked">
+          <div class="step-head">
+            <span class="step-num">01</span>
+            <h2 class="step-title">The number lock</h2>
+            <span class="step-status">Locked</span>
+          </div>
+          <div class="step-body">
+            <p class="prompt">A brass lock with a number dial. Someone scratched a sequence into the wall beside it.</p>
+            <p class="puzzle-line" id="puzzleText">…</p>
+            <form class="controls" id="puzzleForm">
+              <input class="input" id="puzzleAnswer" inputmode="numeric" autocomplete="off" placeholder="Next number" aria-label="Answer" />
+              <button class="btn" type="submit">Try it</button>
+            </form>
+          </div>
+        </li>
+
+        <li class="step" id="step-search" data-status="locked">
+          <div class="step-head">
+            <span class="step-num">02</span>
+            <h2 class="step-title">The hidden key</h2>
+            <span class="step-status">Locked</span>
+          </div>
+          <div class="step-body">
+            <p class="prompt">The lock opens onto the guard's office. The key to the next room is hidden in here. Every wrong place costs 30 seconds.</p>
+            <div class="clue" hidden></div>
+            <div class="choice-row">
+              <button class="btn btn-quiet" type="button" data-search="TABLE">Table</button>
+              <button class="btn btn-quiet" type="button" data-search="BOOKSHELF">Bookshelf</button>
+              <button class="btn btn-quiet" type="button" data-search="DRAWER">Drawer</button>
+              <button class="btn btn-quiet" type="button" data-search="PAINTING">Painting</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" id="step-door" data-status="locked">
+          <div class="step-head">
+            <span class="step-num">03</span>
+            <h2 class="step-title">Three doors</h2>
+            <span class="step-status">Locked</span>
+          </div>
+          <div class="step-body">
+            <p class="prompt">Three identical doors. One leads on. The other two trip the alarm.</p>
+            <div class="clue" hidden></div>
+            <div class="choice-row">
+              <button class="btn btn-quiet" type="button" data-door="1">Door 1</button>
+              <button class="btn btn-quiet" type="button" data-door="2">Door 2</button>
+              <button class="btn btn-quiet" type="button" data-door="3">Door 3</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" id="step-defuse" data-status="locked">
+          <div class="step-head">
+            <span class="step-num">04</span>
+            <h2 class="step-title">The security panel</h2>
+            <span class="step-status">Locked</span>
+          </div>
+          <div class="step-body">
+            <p class="prompt">A keypad of coloured buttons wants a four-colour sequence. Three wrong tries and it locks for 30 seconds.</p>
+            <div class="clue" hidden></div>
+            <div class="swatches" id="swatches"></div>
+            <div class="slots" id="slots"></div>
+            <form class="controls" id="defuseForm">
+              <button class="btn" type="submit">Enter sequence</button>
+              <button class="btn btn-quiet" type="button" id="clearSeq">Clear</button>
+            </form>
+            <p class="side-line warn" id="panelLock" hidden></p>
+          </div>
+        </li>
+
+        <li class="step" id="step-fragment" data-status="locked">
+          <div class="step-head">
+            <span class="step-num">05</span>
+            <h2 class="step-title">The final code</h2>
+            <span class="step-status">Locked</span>
+          </div>
+          <div class="step-body">
+            <p class="prompt">The exit keypad takes a six-digit code. Each of you types your own three digits, but the note telling you yours was given to your partner.</p>
+            <div class="clue" hidden></div>
+            <form class="controls" id="fragmentForm">
+              <input class="input" id="fragmentValue" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Your 3 digits" aria-label="Your three digits" />
+              <button class="btn" type="submit">Enter</button>
+            </form>
+            <p class="side-line" id="fragmentStatus"></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="exit" id="exit">
+        <p>The exit opens once all five locks are solved.</p>
+        <button class="btn" id="escapeBtn" type="button">Try the exit</button>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="clock-block">
+        <span class="eyebrow">Time left</span>
+        <div class="clock" id="clock">10:00</div>
+        <div class="clock-sub" id="clockSub"></div>
+      </div>
+
+      <dl class="stats">
+        <div><dt class="eyebrow">Score</dt><dd id="score">0</dd></div>
+        <div><dt class="eyebrow">Mistakes</dt><dd id="mistakes">0</dd></div>
+        <div><dt class="eyebrow">Alarm</dt><dd><span class="alarm-dots" id="alarm"><i></i><i></i><i></i></span></dd></div>
+      </dl>
+
+      <div class="partner">
+        <div>
+          <span class="eyebrow" id="partnerTeam">Partner</span>
+          <div class="partner-name" id="partnerName">…</div>
+        </div>
+        <span class="presence" id="partnerPresence">Offline</span>
+      </div>
+
+      <section class="activity">
+        <h3 class="eyebrow">Activity</h3>
+        <ol class="log" id="log"></ol>
+      </section>
+    </aside>
+  </div>
+
+  <script src="/script.js"></script>
+  <script>initGamePage();</script>
+</body>
+</html>

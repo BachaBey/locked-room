@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create account · The Locked Room</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="auth">
+    <section class="auth-intro">
+      <a class="wordmark" href="/">The Locked Room</a>
+      <div>
+        <h1>Two seats. One way out.</h1>
+        <p>Make an account once. You choose your seat, Team A or Team B, each time you sign in.</p>
+      </div>
+      <ol class="rules">
+        <li>Usernames are 2 to 24 letters, digits, dots, dashes or underscores.</li>
+        <li>Passwords need at least 4 characters.</li>
+        <li>Passwords are stored as salted PBKDF2 hashes, never in plain text.</li>
+      </ol>
+    </section>
+
+    <section class="auth-panel">
+      <form class="auth-form" id="signupForm" novalidate>
+        <h2>Create an account</h2>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" type="text" id="username" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input class="input" type="password" id="confirmPassword" autocomplete="new-password" />
+        </div>
+
+        <div class="form-msg" id="msg" role="alert" hidden></div>
+
+        <button class="btn btn-block" type="submit">Create account</button>
+        <p class="auth-switch">Already have one? <a href="/login.html">Sign in</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+  <script>initSignupPage();</script>
+</body>
+</html>

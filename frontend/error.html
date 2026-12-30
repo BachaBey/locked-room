@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{code}} {{reason}} · The Locked Room</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="error-page">
+  <!-- Template filled in by server.py: code, reason, title, message -->
+  <header class="bar">
+    <a class="wordmark" href="/">The Locked Room</a>
+  </header>
+  <main class="error-main">
+    <div class="error-inner">
+      <div class="error-code">{{code}}</div>
+      <p class="error-reason">HTTP {{code}} · {{reason}}</p>
+      <h1>{{title}}</h1>
+      <p>{{message}}</p>
+      <a class="btn" href="/">Back to the room</a>
+    </div>
+  </main>
+</body>
+</html>
